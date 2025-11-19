@@ -1,0 +1,24 @@
+<section class="main">
+  <app-input [itemQueVaiSerEditado]="itemParaSerEditado">
+  </app-input>
+  <div class="container">
+    <div class="lista">
+      <div class="header-lista">
+        <h4 class="title-list">Lista de Compras</h4>
+        <button class="btn-header" (click)="limparLista()">
+          <small>Limpar lista</small>
+        </button>
+      </div>
+      <h4 class="title-list">Lista de Compras</h4>
+      <div *ngIf="listaDeCompra.length !== 0; else naoTemItem">
+        <div *ngFor="let item of listaDeCompra">
+          <app-item [item]="item" (emitindoItemParaEditar)="editarItem($event)"
+            (emitindoIdParaDeletar)="deletarItem($event)"></app-item>
+        </div>
+      </div>
+      <ng-template #naoTemItem>
+        <small>Não tem item na lista.</small>
+      </ng-template>
+    </div>
+  </div>
+</section>
